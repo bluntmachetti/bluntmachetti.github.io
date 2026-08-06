@@ -52,7 +52,7 @@ Publishing was not an afterthought; it was a forcing function. A generator desig
 
 ## The common thread
 
-If you have read [I Learn by Building]({{ '/writing/i-learn-by-building/' | relative_url }}), you will recognise the shape. Aftershock grades AI agent societies against a disaster with known physics. IncidentGym scores incident responders against scenarios with deterministic outcomes. Arena tests governance mechanisms in economies where every transaction is logged. SynthWorld grades privacy systems against a society with known answers.
+If you have read [I Learn by Building]({{ '/writing/i-learn-by-building/' | relative_url }}), you will recognise the shape. Aftershock grades AI agent societies against a disaster with known physics. Arena tests governance mechanisms in economies where every transaction is logged. SynthWorld grades privacy systems against a society with known answers.
 
 Different domains, one method: **build a deterministic world with planted ground truth, then make the system prove itself against it.** It is the only way I have found to make claims about AI-native systems that survive contact with a sceptic — including the sceptic I should have been the first time around.
 

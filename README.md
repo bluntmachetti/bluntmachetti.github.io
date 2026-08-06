@@ -15,7 +15,6 @@ The top-nav **Builds** link scrolls to the builds section on the homepage (`/#bu
 ## Project blogs (separate repos)
 
 - [Aftershock](https://bluntmachetti.github.io/aftershock) — disaster response simulation
-- [IncidentGym](https://bluntmachetti.github.io/incidentgym) — incident response training gym
 - [Arena](https://blog.redoubtlabs.dev/arena) — agentic economy simulation
 
 ## Local development
