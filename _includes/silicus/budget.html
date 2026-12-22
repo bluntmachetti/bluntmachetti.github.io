@@ -1,0 +1,14 @@
+<figure class="wide budget" id="fig-budget" aria-labelledby="budgetlabel">
+ <figcaption class="figtitle" id="budgetlabel"><span class="mono fignum">Fig. 07</span><span>Who actually set the compliance budget?</span></figcaption>
+ <div class="loop">
+ <div class="cycle">
+ <div class="stage"><span class="mono">01 &nbsp; Executive team</span><b>Change the budget</b><span>The simulation accepts the new amount.</span></div>
+ <span class="a-right" aria-hidden="true"></span>
+ <div class="stage fault"><span class="mono">02 &nbsp; Scripted role</span><b>Reset it to 50,000</b><span>The last update wins. The script writes the default back.</span></div>
+ <span class="a-right" aria-hidden="true"></span>
+ <div class="stage"><span class="mono">03 &nbsp; Next tick</span><b>Same result</b><span>The executives see the same compliance score.</span></div>
+ </div>
+ <div class="return"><span>They try to change the budget again</span></div>
+ </div>
+ <div class="fig-note"><span class="dot"></span><span>Four roles could change the same budget. One scripted role wrote 50,000 units of simulated money 813 times. The log counted each accepted update, including those the script overwrote.</span></div>
+</figure>

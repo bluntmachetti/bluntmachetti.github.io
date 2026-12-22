@@ -1,0 +1,60 @@
+<dialog id="reader" aria-labelledby="zoomtitle"><div class="zoombar"><strong id="zoomtitle">Simulation view</strong><button type="button" id="actual" aria-pressed="false">Actual size</button><button type="button" id="close">Close <span aria-hidden="true">×</span></button></div><div class="imagewrap"><img alt=""></div></dialog>
+<script>(()=>{
+ const article=document.querySelector('.illustrated-post');
+ const menu=article.querySelector('.menu');
+ const closeMenu=()=>{menu.open=false};
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('click', e=>{if (!menu.contains(e.target)) closeMenu()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){closeMenu();menu.querySelector('summary').focus()}});
+ article.querySelector('.print').addEventListener('click',()=>window.print());
+ const switches=article.querySelectorAll('.switch');
+ switches.forEach(sw=>{
+  const buttons=[...sw.querySelectorAll('button')];
+  const set=active=>{
+   buttons.forEach(b=>{
+    b.setAttribute('aria-pressed',String(b===active));
+    document.getElementById(b.dataset.panel).hidden=b!==active;
+   });
+  };
+  buttons.forEach((b,i)=>{
+    b.addEventListener('click',()=>set(b));
+    b.addEventListener('keydown',e=>{
+     if (['ArrowLeft','ArrowRight'].includes(e.key)){
+       e.preventDefault();
+       const n=buttons[(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length];
+       set(n);n.focus();
+     }
+    });
+  });
+  set(buttons[0]);
+ });
+ const dialog=document.getElementById('reader');
+ const full=dialog.querySelector('img');
+ const frame=dialog.querySelector('.imagewrap');
+ const button=document.getElementById('actual');
+ const resize=large=>{
+   frame.classList.toggle('full',large);
+   button.setAttribute('aria-pressed',String(large));
+   button.textContent=large?'Fit to view':'Actual size';
+   frame.scrollTop=0;frame.scrollLeft=0;
+ };
+ if(dialog.showModal){
+   article.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{
+     const img=b.closest('.shot').querySelector('img');
+     full.src=img.src;full.alt=img.alt;
+     document.getElementById('zoomtitle').textContent=b.closest('.panel').querySelector('h3').textContent;
+     resize(false);dialog.showModal();
+     document.getElementById('close').focus();
+   }));
+   button.addEventListener('click',()=>resize(!frame.classList.contains('full')));
+   document.getElementById('close').addEventListener('click',()=>dialog.close());
+   dialog.addEventListener('click',e=>{
+     if(e.target===dialog){
+       const r=dialog.getBoundingClientRect();
+       if(e.clientY<r.top || e.clientY>r.bottom || e.clientX<r.left || e.clientX>r.right)dialog.close();
+     }
+   });
+ }else{article.querySelectorAll('.zoom').forEach(b=>b.remove())}
+ article.classList.add('js');
+})();
+</script>

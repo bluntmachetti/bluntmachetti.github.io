@@ -443,3 +443,510 @@ h1.art-title {
 @media (max-width: 480px) {
   .connect-grid { grid-template-columns: 1fr; }
 }
+
+/* Illustrated essays. Keep the standard reading measure and let the artwork use the wider page. */
+body:has(.illustrated-post) .nav-link { transition-property: color, border-color, background-color; }
+.illustrated-post { max-width: 1160px; }
+.illustrated-post .reader { padding-top: clamp(16px, 2.5vw, 32px); }
+.illustrated-post .reader-tools, .reader-tools .actions, .reader-tools summary {
+  display: flex; align-items: center; gap: 10px;
+}
+.illustrated-post .reader-tools { justify-content: space-between; }
+.illustrated-post .backlink { margin: 0; color: var(--t-mid); }
+.illustrated-post .backlink:hover { color: var(--info); }
+.reader-tools .actions { gap: 22px; position: relative; z-index: 5; }
+.reader-tools .draft-flag, .reader-tools summary, .silicus .article-end {
+  font: 500 11px/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.reader-tools .draft-flag { color: var(--urgent); border-right: 1px solid var(--line-strong); padding-right: 22px; }
+.illustrated-post :is(button, summary) { cursor: pointer; touch-action: manipulation; color: inherit; }
+.illustrated-post button { background: none; border: 0; font: inherit; padding: 0; }
+.illustrated-post :is(a, button, summary, input):focus-visible { outline: 2px solid var(--info); outline-offset: 4px; }
+.reader-tools .print, .reader-tools summary { min-height: 40px; list-style: none; color: var(--t-mid); }
+.reader-tools summary::-webkit-details-marker { display: none; }
+.reader-tools .print { align-items: center; justify-content: center; }
+.reader-tools :is(button, summary):hover, .reader-tools details[open] summary { color: var(--info); }
+.reader-tools details[open] svg { transform: rotate(180deg); }
+.reader-tools .menu nav {
+  position: absolute; top: calc(100% + 6px); right: 0; width: min(300px, 87vw); counter-reset: entry;
+  padding: 7px 18px; background: var(--surface); border: 1px solid var(--line-strong);
+  box-shadow: 0 20px 50px #02070fad; border-radius: var(--radius-lg);
+}
+.reader-tools nav a { display: block; font-size: 15px; padding: 9px 0; color: var(--t-body); }
+.reader-tools nav a:hover { color: var(--info); }
+.reader-tools nav a + a { border-top: 1px solid var(--line); }
+.reader-tools nav a::before {
+  counter-increment: entry; content: counter(entry, decimal-leading-zero); font: 12px var(--font-mono);
+  color: var(--info); margin-right: 14px;
+}
+.illustrated-post .art-head {
+  display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 1%;
+  padding: clamp(28px, 3.3vw, 50px) 0 clamp(35px, 4.2vw, 62px); border-bottom: 1px solid var(--line);
+}
+.illustrated-post .art-meta { gap: 7px 13px; }
+.illustrated-post .art-meta .m { color: var(--t-mid); }
+.illustrated-post .art-meta .sep { color: var(--t-lo); }
+.illustrated-post h1.art-title {
+  font-size: clamp(35px, 4.23vw, 50px); letter-spacing: -.032em; line-height: 1.07;
+  margin-bottom: 21px; text-wrap: pretty;
+}
+.illustrated-post .art-title em { color: var(--info); font-style: normal; white-space: nowrap; }
+.illustrated-post .art-intro {
+  max-width: 46ch; margin: 0 0 24px; color: var(--t-body); font-size: clamp(17px, 1.65vw, 19px);
+  line-height: 1.57; text-wrap: pretty;
+}
+.illustrated-post .art-cover {
+  background: radial-gradient(ellipse at 52% 57%, #11263a80, transparent 70%);
+}
+.illustrated-post .art-cover svg { display: block; width: 100%; height: auto; }
+.illustrated-post .cityname { font-family: var(--font-mono); font-weight: 500; letter-spacing: -.03em; }
+.illustrated-post .prose { max-width: none; }
+.illustrated-post [id] { scroll-margin-top: 76px; }
+.illustrated-post .enhance { display: none; }
+.illustrated-post.js .enhance { display: flex; }
+.silicus { --column: 650px; --chart: var(--surface); --axis: #576981; --on: var(--info); --hot: var(--urgent); }
+.silicus .story > p, .silicus section > :not(figure), .silicus .endmatter, .silicus .article-end {
+  max-width: var(--column); margin-inline: auto;
+}
+.silicus .story p { text-wrap: pretty; }
+.silicus .story > p, .silicus section > p { margin-block: 0 1.22em; }
+.silicus .story .opening { font-size: 20px; line-height: 1.6; color: var(--t-mid); }
+.silicus .story h2 { margin-bottom: .95em; text-wrap: balance; }
+.silicus .story blockquote { color: var(--t-hi); padding-left: 22px; }
+.silicus .story blockquote p { color: inherit; }
+.silicus .endmatter { font-size: 15px; color: var(--t-mid); }
+.silicus .endmatter p { color: var(--t-mid); }
+.silicus .endmatter ol { padding: 0; counter-reset: citation; list-style: none; margin: 28px 0 0; }
+.silicus .endmatter li { padding-left: 34px; position: relative; margin: 18px 0; line-height: 1.55; }
+.silicus .endmatter li::before {
+  position: absolute; top: .35em; left: 0; font: 12px var(--font-mono);
+  counter-increment: citation; content: counter(citation, decimal-leading-zero); color: var(--info);
+}
+.silicus .endmatter li:target { background: var(--info-dim); outline: 6px solid var(--info-dim); }
+.silicus .endmatter li span { display: block; margin-top: 4px; font-size: 14px; }
+.silicus .article-end { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); text-align: right; }
+.silicus .article-end a { border: 0; }
+
+/* Figure frame and captions */
+.silicus .wide {
+  width: 100%; max-width: 924px; margin: clamp(32px, 4.2vw, 52px) auto;
+  font-size: 16px; line-height: 1.48; color: var(--t-body);
+}
+.silicus .wide b { font-weight: 600; color: var(--t-hi); }
+.silicus .figtitle, .silicus .fig-note { display: flex; align-items: baseline; }
+.silicus .figtitle {
+  gap: 16px; margin-bottom: 18px; font-size: 21px; font-weight: 600; line-height: 1.3;
+  letter-spacing: -.02em; color: var(--t-hi); text-wrap: pretty;
+}
+.silicus .fignum, .silicus .mono {
+  flex: none; font: 500 11.5px/1.45 var(--font-mono); letter-spacing: .085em;
+  color: var(--info); text-transform: uppercase;
+}
+.silicus .fig-note { gap: 10px; margin-top: 15px; color: var(--t-mid); line-height: 1.5; font-size: 14px; }
+.silicus .dot { width: 5px; height: 5px; background: var(--info); border-radius: 50%; flex: none; transform: translateY(-2px); }
+.silicus :is(.trace,.survival-board,.routebox,.plot,.cashplot,.loop,.viewer .panel) {
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--chart);
+}
+.silicus .wide svg { display: block; max-width: 100%; }
+.silicus .only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+
+/* 01 · 1,781 of 2,641 steps */
+.silicus .timetrack { max-width: 800px; }
+.silicus .trace { --stop: 67.4366%; padding: 28px 6% 23px; }
+.silicus .linelab { position: relative; height: 33px; font: 600 15px/1.3 var(--font-sans); }
+.silicus .linelab span { position: absolute; white-space: nowrap; }
+.silicus .first { left: 0; }
+.silicus .lastdone { left: var(--stop); transform: translateX(-50%); }
+.silicus .paused { right: 0; }
+.silicus .linelab.low { font: 14px/1.3 var(--font-mono); height: 24px; margin-top: 12px; }
+.silicus .ruler { display: flex; position: relative; height: 17px; }
+.silicus .r1 { width: var(--stop); background: var(--on); }
+.silicus .r2 { flex: auto; background: repeating-linear-gradient(-50deg, #de9731 0 2px, #453220 2px 6px); }
+.silicus .ruler i { position: absolute; top: -6px; width: 2px; height: 29px; background: var(--hot); }
+.silicus .ruler i:first-of-type { left: 0; background: var(--t-hi); }
+.silicus .ruler i:nth-of-type(2) { left: var(--stop); }
+.silicus .ruler i:last-of-type { right: 0; }
+.silicus .brace { width: calc(100% - var(--stop)); margin-left: auto; color: var(--hot); }
+.silicus .brace svg { width: 100%; height: 19px; }
+.silicus .annotation { text-align: right; font-size: 16px; margin-top: 6px; }
+.silicus .annotation strong { color: var(--hot); }
+
+/* 02 · Matched positions in the four worlds */
+.silicus .survival-board { padding: 24px 3% 7px; }
+.silicus .srun { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5%; }
+.silicus .scase { position: relative; }
+.silicus .scase:first-child::after { content: ''; position: absolute; top: 0; right: -12%; height: 100%; border-right: 1px solid var(--line-strong); }
+.silicus .stag { color: var(--t-mid); }
+.silicus .scase:first-child .stag { color: var(--hot); }
+.silicus .stotal { display: flex; align-items: baseline; gap: 7px; margin: 6px 0 15px; font-size: 14px; }
+.silicus .stotal strong { font: 500 34px/1.12 var(--font-mono); letter-spacing: -.07em; }
+.silicus .sgrid { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: clamp(3px,.36vw,4px); margin-bottom: 14px; }
+.silicus .sgrid i, .silicus .skey i { display: block; position: relative; aspect-ratio: 1; border-radius: 2px; }
+.silicus .steady { background: var(--on); }
+.silicus .closed { background: transparent; border: 1px solid var(--axis); }
+.silicus :is(.sgrid,.skey) :is(.gain,.loss) { border-radius: 50%; background: var(--ok); transform: scale(1.19); }
+.silicus :is(.sgrid,.skey) .loss { background: var(--critical); }
+.silicus :is(.gain,.loss)::before, .silicus :is(.gain,.loss)::after {
+  content: ''; position: absolute; width: 67%; height: 1.8px; top: 50%; left: 50%; background: #09111c; transform: translate(-50%,-50%);
+}
+.silicus .gain::after { transform: translate(-50%,-50%) rotate(90deg); }
+.silicus .loss::before { transform: translate(-50%,-50%) rotate(45deg); }
+.silicus .loss::after { transform: translate(-50%,-50%) rotate(-45deg); }
+.silicus .sexplain { display: block; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.silicus :is(.slegend,.skey,.skey span,.sfocus) { display: flex; align-items: center; gap: 9px; }
+.silicus .slegend { flex-wrap: wrap; margin-top: 22px; padding: 5px 0; border-top: 1px solid var(--line-strong); justify-content: space-between; }
+.silicus .skey { flex-wrap: wrap; gap: 12px 24px; font-size: 14px; }
+.silicus .skey i { width: 13px; flex-shrink: 0; }
+.silicus .sfocus { display: none; color: var(--t-hi); font-size: 14px; font-weight: 500; cursor: pointer; min-height: 42px; }
+.silicus .sfocus input { margin: 0; width: 17px; height: 17px; accent-color: var(--on); cursor: pointer; }
+@supports selector(:has(input:checked)) {
+  .silicus .sfocus { display: flex; }
+  .survival-board:has(#show-changes:checked) .sgrid i:is(.steady,.closed) { opacity: .20; }
+  .survival-board:has(#show-changes:checked) .sgrid i:nth-child(n+64):nth-child(-n+66) { opacity: 1; }
+}
+
+/* 03 · Annotated replay and comparison controls */
+.silicus .switch {
+  gap: 3px; width: fit-content; max-width: 100%; padding: 3px;
+  border-radius: 5px; background: var(--ground); border: 1px solid var(--line-strong);
+}
+.silicus .switch button { padding: 9px 15px; border-radius: 3px; font: 500 14px/1.2 var(--font-sans); }
+.silicus .switch button[aria-pressed="true"] { background: var(--info); color: #071523; }
+.silicus .switch button[aria-pressed="false"]:hover { background: var(--raised); color: var(--t-hi); }
+.silicus .viewer .switch { margin: -53px 0 15px auto; }
+.silicus .viewer .panel {
+  display: grid; grid-template-columns: 2.08fr 1fr; gap: 22px; align-items: center;
+  margin-top: 18px; padding: 16px;
+}
+.silicus .shot { position: relative; isolation: isolate; }
+.silicus .shot img { display: block; width: 100%; }
+.silicus .pin, .silicus .shotnotes li::before, .silicus .tag {
+  width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%;
+  background: var(--hot); color: #0b111a; font: 600 13px/1 var(--font-mono);
+}
+.silicus .pin {
+  position: absolute; transform: translate(-50%,-50%); border: 1px solid #181613;
+  box-shadow: 0 0 0 3px #ffc96555; pointer-events: none;
+}
+.silicus .shotnotes h3 { font-size: 23px; margin: 0 0 14px; line-height: 1.25; letter-spacing: -.025em; }
+.silicus .shotnotes ol { counter-reset: annotation; list-style: none; padding: 0; margin: 0; }
+.silicus .shotnotes li { position: relative; font-size: 15px; padding-left: 30px; line-height: 1.45; }
+.silicus .shotnotes li + li { margin-top: 16px; }
+.silicus .shotnotes li::before {
+  position: absolute; left: 0; top: 1px; width: 20px; height: 20px; font-size: 12px;
+  counter-increment: annotation; content: counter(annotation);
+}
+.silicus .zoom {
+  position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px;
+  align-items: center; justify-content: center; border: 1px solid var(--axis); border-radius: 4px;
+  color: var(--t-hi); background: var(--ground);
+}
+.silicus .zoom:hover { border-color: var(--info); color: var(--info); }
+.silicus dialog {
+  padding: 0; width: min(96vw, 1600px); max-width: 96vw; max-height: 96dvh; margin: auto;
+  background: var(--surface); color: var(--t-hi); border: 1px solid var(--line-strong); border-radius: 6px;
+}
+.silicus dialog::backdrop { background: #020710e6; }
+.silicus .zoombar { display: flex; align-items: center; gap: 12px; padding: 6px 15px; min-height: 54px; }
+.silicus .zoombar strong { margin-right: auto; font-size: 16px; }
+.silicus .zoombar button { color: var(--info); padding: 8px; font-size: 14px; }
+.silicus .zoombar button:hover { color: var(--t-hi); }
+.silicus .imagewrap { overflow: auto; max-height: calc(94dvh - 60px); }
+.silicus .imagewrap img { display: block; margin: auto; max-height: calc(94dvh - 60px); object-fit: contain; }
+.silicus .imagewrap.full img { max-height: none; max-width: none; width: auto; }
+html:has(.silicus dialog[open]) { overflow: hidden; }
+@media screen {
+  .illustrated-post.js .panel[hidden], .illustrated-post.js .outcome h3 { display: none; }
+}
+
+/* 04 · Payment routes and settlement record */
+.silicus .routebox { padding: clamp(18px, 3vw, 34px) 4% 18px; }
+.silicus .flow {
+  display: grid; grid-template-columns: 1fr 10% minmax(210px, 34%) 10% 1fr; align-items: center;
+}
+.silicus .stream { text-align: center; }
+.silicus :is(.stream,.lanes) b { display: block; font-size: 16px; line-height: 1.22; }
+.silicus :is(.stream,.lanes) small { display: block; margin-top: 5px; color: var(--t-mid); font-size: 14px; line-height: 1.35; }
+.silicus .miniicon svg { width: 56px; margin: 0 auto 10px; }
+.silicus :is(.split,.join) svg { height: 106px; width: 100%; }
+.silicus .lanes > div {
+  display: flex; gap: 12px; align-items: center; min-height: 84px; padding: 12px 5%;
+  background: var(--ground-2); border: 1px solid var(--line-strong); border-radius: 5px;
+}
+.silicus .lanes > div + div { margin-top: 20px; }
+.silicus .tag { background: var(--on); }
+.silicus .lanes > div:first-child .tag { background: var(--hot); }
+.silicus .comparisons { margin-top: 30px; border-top: 1px solid var(--line-strong); padding-top: 24px; }
+.silicus .comparisons .switch { margin: 0 auto 16px; }
+.silicus .outcome h3 { font-size: 18px; text-align: center; margin: 18px 0 8px; }
+.silicus .outcome p {
+  margin: 0 auto 20px; max-width: 41em; min-height: 2.9em; line-height: 1.45; text-align: center; text-wrap: balance;
+}
+.silicus .barline { display: grid; grid-template-columns: 184px auto 72px; gap: 15px; align-items: center; margin: 13px 0; }
+.silicus .barline > span { font-size: 15px; font-weight: 500; }
+.silicus .barline b { font: 500 15px/1 var(--font-mono); text-align: right; white-space: nowrap; }
+.silicus .units { display: grid; grid-template-columns: repeat(20,1fr); gap: 4px; }
+.silicus .units span { aspect-ratio: 1; border: 1px solid var(--axis); border-radius: 2px; }
+.silicus .units .hit { background: var(--on); border-color: var(--on); }
+
+/* 05 · Each setting contributes one mark. */
+.silicus .plot { display: grid; grid-template-columns: 1.9fr 1fr; gap: 5%; align-items: center; padding: 28px 4%; }
+.silicus .dotmatrix { display: grid; grid-template-columns: repeat(27, minmax(0,1fr)); gap: clamp(3px, .5vw, 7px); }
+.silicus .dotmatrix i, .silicus .key > div::before { aspect-ratio: 1; background: var(--on); border-radius: 50%; }
+.silicus .dotmatrix i:nth-child(n+214), .silicus .key > div:nth-child(2)::before { background: var(--chart); border: 1px solid var(--t-mid); }
+.silicus .dotmatrix i:nth-child(n+239), .silicus .key > div:nth-child(3)::before { background: var(--hot); border: 0; }
+.silicus .key > div { display: grid; grid-template-columns: 14px 51px 1fr; gap: 8px; align-items: center; font-size: 15px; line-height: 1.3; }
+.silicus .key > div + div { margin-top: 12px; border-top: 1px solid var(--line-strong); padding-top: 12px; }
+.silicus .key b { font: 500 24px/1 var(--font-mono); }
+.silicus .key > div::before { content: ''; width: 13px; }
+
+/* 06 · All six bars share a scale of 0–70 million. */
+.silicus .cashplot { padding: 24px 4%; }
+.silicus :is(.cashunit,.modelname) { font-weight: 600; color: var(--t-hi); }
+.silicus .cashlegend { display: flex; gap: 10px 34px; align-items: center; flex-wrap: wrap; font-size: 14px; margin: 12px 0 22px; }
+.silicus .cashlegend span, .silicus .caserow { display: flex; align-items: center; gap: 10px; }
+.silicus .cashlegend i { width: 19px; height: 10px; }
+.silicus .cashpair { display: grid; grid-template-columns: 144px minmax(0,1fr); align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.silicus .modelname { font-size: 15px; }
+.silicus .cashdata { border-left: 1px solid var(--axis); padding: 3px 0; }
+.silicus .caserow { margin-right: 50px; }
+.silicus .caserow + .caserow { margin-top: 7px; }
+.silicus .cashbar { height: 16px; flex-shrink: 0; }
+.silicus .cashbar, .silicus .cashlegend i { background: var(--on); }
+.silicus .caserow:nth-of-type(2) .cashbar, .silicus .cashlegend span:nth-of-type(2) i {
+  background: repeating-linear-gradient(-45deg, #c47d1e 0 4px, var(--hot) 4px 7px);
+}
+.silicus .cashnumber { font: 15px/1.15 var(--font-mono); }
+.silicus .cashcaption { font-size: 15px; color: var(--t-mid); border-top: 1px solid var(--line); padding-top: 15px; }
+
+/* 07 · A loop, with the overwrite called out. */
+.silicus .loop { padding: 30px 3.4% 38px; }
+.silicus .cycle { display: grid; grid-template-columns: 1fr 5% 1fr 5% 1fr; align-items: stretch; }
+.silicus .stage {
+  padding: 20px 7%; border: 1px solid var(--line-strong); background: var(--ground-2); border-radius: 4px;
+  font-size: 15px; line-height: 1.45;
+}
+.silicus .stage b { display: block; font-size: 18px; line-height: 1.23; margin: 10px 0 7px; letter-spacing: -.02em; }
+.silicus .stage.fault { background: #211c16; border-color: #906127; }
+.silicus .stage.fault .mono { color: var(--hot); }
+.silicus .a-right { position: relative; align-self: center; height: 1.5px; background: var(--on); }
+.silicus .a-right::after, .silicus .return::before {
+  content: ''; position: absolute; right: 2px; top: 50%; width: 6px; height: 6px; transform: translateY(-50%) rotate(45deg);
+  border: solid var(--on); border-width: 1.5px 1.5px 0 0;
+}
+.silicus .return {
+  margin: 0 auto; width: 70%; height: 36px; border: 1.5px solid var(--on); border-top: none;
+  position: relative; display: flex; justify-content: center;
+}
+.silicus .return::before { transform: rotate(-45deg); top: 4px; left: -4.5px; }
+.silicus .return span { position: relative; top: 24px; padding: 0 12px; background: var(--chart); text-align: center; font-size: 15px; color: var(--on); }
+
+/* Smaller screens */
+@media screen and (max-width: 1030px) {
+  .illustrated-post .art-meta { gap: 6px 9px; }
+  .illustrated-post .art-meta .m { font-size: 11px; }
+  .silicus .viewer .panel { grid-template-columns: 1.9fr 1fr; gap: 16px; }
+  .silicus .shotnotes li { font-size: 14px; }
+  .silicus .shotnotes li + li { margin-top: 12px; }
+  .silicus .plot { grid-template-columns: 1.65fr 1fr; }
+  .silicus .key > div { font-size: 14px; }
+  .silicus .stage .mono { letter-spacing: .04em; }
+}
+@media screen and (max-width: 900px) {
+  .silicus .viewer .panel { display: block; }
+  .silicus .shotnotes h3 { margin: 20px 0 13px; }
+  .silicus .shotnotes ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+  .silicus .shotnotes li + li { margin-top: 0; }
+  .silicus .srun { gap: 4%; }
+  .silicus .sgrid { gap: 3px; }
+  .silicus .scase:first-child::after { right: -9.5%; }
+  .silicus .slegend { padding-block: 10px 0; }
+  .silicus .skey { font-size: 13px; }
+  .silicus .sexplain { font-size: 14px; }
+  .silicus .stotal strong { font-size: 31px; }
+  .silicus .stotal { font-size: 13.5px; }
+  .silicus .skey i { width: 11px; }
+  .silicus .flow { grid-template-columns: 1fr 7% 40% 7% 1fr; }
+  .silicus .lanes > div { gap: 9px; }
+  .silicus :is(.stream,.lanes) b { font-size: 15px; }
+  .silicus :is(.stream,.lanes) small { font-size: 13px; }
+  .silicus .barline { grid-template-columns: 165px auto 64px; gap: 8px; }
+  .silicus .barline > span, .silicus .barline b { font-size: 14px; }
+  .silicus .units { gap: 3px; }
+  .silicus .plot { grid-template-columns: 1.4fr 1fr; }
+  .silicus .stage { padding: 15px 6%; font-size: 14px; }
+  .silicus .stage b { font-size: 16px; }
+  .silicus .stage .mono { font-size: 10.5px; }
+}
+@media screen and (max-width: 835px) {
+  .illustrated-post .art-head { display: block; padding: 25px 0; margin-bottom: 34px; }
+  .illustrated-post h1.art-title { font-size: clamp(30px, 8.5vw, 48px); max-width: 21ch; }
+  .illustrated-post .art-intro { font-size: 18px; max-width: 53ch; margin-bottom: 20px; }
+  .illustrated-post .art-cover { max-width: 490px; margin: 14px auto 0; }
+  .illustrated-post .art-copy, .reader-tools { max-width: 650px; margin-inline: auto; }
+  .illustrated-post .cityname { font-size: 17px; }
+  .silicus .figtitle { font-size: 20px; gap: 12px; }
+}
+@media screen and (max-width: 735px) {
+  .silicus .loop { position: relative; padding: 20px 16px 20px 30px; }
+  .silicus .cycle { display: block; position: relative; }
+  .silicus .stage { padding: 14px 7%; font-size: 15px; }
+  .silicus .stage b { font-size: 17px; margin: 6px 0; }
+  .silicus .a-right { display: block; width: 1.5px; height: 20px; margin: 0 auto; }
+  .silicus .a-right::after { right: -3px; top: auto; bottom: 3px; transform: rotate(135deg); }
+  .silicus .return { height: auto; width: 100%; border: 0; padding-top: 15px; }
+  .silicus .return span { top: 0; padding: 0; font-size: 14px; }
+  .silicus .return::before { display: none; }
+  .silicus .loop::before {
+    content: ''; position: absolute; top: 15%; bottom: 32px; left: 12px; width: 24px;
+    border: 1.5px solid var(--on); border-right: 0;
+  }
+  .silicus .loop::after {
+    content: ''; position: absolute; top: 15%; left: 19px; width: 6px; height: 6px;
+    transform: translateY(-38%) rotate(45deg); border: solid var(--on); border-width: 1.5px 1.5px 0 0;
+  }
+  .silicus .survival-board { padding: 19px 5% 6px; }
+  .silicus .srun { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 23px 10%; }
+  .silicus .scase:first-child::after { right: -11.2%; }
+  .silicus .sgrid { gap: clamp(2.5px, .78vw, 5px); margin-bottom: 11px; }
+  .silicus .skey { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 13px 4%; margin: 6px 0; }
+  .silicus .sfocus { font-size: 14px; }
+  .silicus .stotal { gap: 5px; margin: 5px 0 13px; }
+  .silicus .plot { display: block; padding: 24px 5%; }
+  .silicus .key { margin: 22px auto 0; max-width: 365px; }
+  .silicus .key b { font-size: 21px; }
+  .silicus .key > div + div { padding-top: 10px; margin-top: 10px; }
+  .silicus .dotmatrix { gap: clamp(3px,.66vw,6px); }
+  .silicus .cashplot { padding: 20px 5%; }
+  .silicus .cashunit { font-size: 15px; line-height: 1.4; }
+  .silicus .cashlegend { display: grid; gap: 7px; margin-bottom: 16px; }
+  .silicus .cashpair { display: block; padding: 12px 0 15px; }
+  .silicus .modelname { margin-bottom: 6px; font-size: 14px; }
+  .silicus .caserow { gap: 6px; margin-right: 52px; }
+  .silicus .cashbar { height: 12px; }
+  .silicus .cashnumber { font-size: 13px; }
+  .silicus .cashcaption { font-size: 14px; padding-top: 12px; }
+  .silicus .shotnotes ol { display: block; }
+  .silicus .shotnotes li + li { margin-top: 11px; }
+  .silicus .viewer .switch { margin: 12px 0; }
+  .silicus .viewer .panel { padding: 12px; }
+  .silicus .shotnotes { padding: 0 3px 4px; }
+}
+@media screen and (max-width: 620px) {
+  body:has(.illustrated-post) .nav { gap: 4px; }
+  body:has(.illustrated-post) .nav-links { gap: 0; }
+  body:has(.illustrated-post) .nav-link { padding: 8px 6px; font-size: 10px; letter-spacing: .055em; gap: 3px; }
+  body:has(.illustrated-post) .brand { gap: 7px; }
+  body:has(.illustrated-post) .brand-name { font-size: 11px; letter-spacing: .11em; }
+  .illustrated-post .art-cover .cityname { font-size: 19px; }
+  .illustrated-post .art-meta { gap: 6px 9px; margin-bottom: 18px; }
+  .illustrated-post .art-title em { display: block; }
+  .illustrated-post .art-intro { font-size: 17px; }
+  .illustrated-post .art-head { padding-bottom: 15px; }
+  .illustrated-post .reader-tools .actions { gap: 15px; }
+  .reader-tools .draft-flag { padding-right: 15px; }
+  .silicus .story .opening { font-size: 18.5px; }
+  .silicus .story h2, .silicus .endmatter h2 { margin-top: 2em; padding-top: 1.2em; gap: 10px; }
+  .silicus .story blockquote { padding-left: 16px; }
+  .silicus .figtitle { font-size: 18px; gap: 10px; align-items: baseline; }
+  .silicus .fignum { font-size: 10.5px; }
+  .silicus .trace { padding: 23px 15px 19px; }
+  .silicus .linelab, .silicus .linelab.low { font-size: 13px; height: 27px; }
+  .silicus .linelab:not(.low) .lastdone { transform: translateX(-66%); }
+  .silicus .annotation { font-size: 14px; }
+  .silicus .pin { width: 17px; height: 17px; font-size: 11px; box-shadow: 0 0 0 2px #ffc96555; }
+  .silicus .zoom { width: 36px; height: 36px; right: 5px; bottom: 5px; }
+  .silicus .zoom svg { width: 16px; }
+  .silicus .zoombar { gap: 3px; padding: 5px 8px; }
+  .silicus .zoombar strong { font-size: 14px; }
+  .silicus .zoombar button { font-size: 13px; padding: 6px; flex-shrink: 0; }
+  .silicus .routebox { padding: 22px 4% 12px; }
+  .silicus .flow { display: flex; flex-direction: column; align-items: center; }
+  .silicus .stream { display: grid; grid-template-columns: 46px 1fr; align-items: center; column-gap: 10px; text-align: left; }
+  .silicus .miniicon { grid-row: 1/3; }
+  .silicus .miniicon svg { width: 43px; margin: 0; }
+  .silicus .stream small { margin-top: 0; }
+  .silicus :is(.split,.join) { position: relative; width: 100%; height: 38px; overflow: hidden; }
+  .silicus :is(.split,.join) svg { display: none; }
+  .silicus :is(.split,.join)::before { content: ''; position: absolute; top: 0; left: 50%; height: 50%; border-left: 1.5px solid var(--on); }
+  .silicus :is(.split,.join)::after {
+    content: ''; position: absolute; top: 50%; height: 50%; left: 24%; width: 52%; border: 1.5px solid var(--on); border-bottom: 0;
+  }
+  .silicus .join { transform: scaleY(-1); }
+  .silicus .lanes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 10px; }
+  .silicus .lanes > div { display: block; text-align: center; }
+  .silicus .lanes > div + div { margin-top: 0; }
+  .silicus .tag { margin: 0 auto 8px; width: 22px; height: 22px; font-size: 13px; }
+  .silicus .comparisons { margin-top: 19px; padding-top: 18px; }
+  .silicus .comparisons .switch { width: 100%; }
+  .silicus .comparisons button { padding: 10px 4px; flex: 1; font-size: 13px; }
+  .silicus .comparisons button + button { flex: 1.22; }
+  .silicus .outcome p { font-size: 15px; min-height: 0; }
+  .silicus .barline { grid-template-columns: 1fr auto; margin-top: 20px; }
+  .silicus .units { grid-row: 2; grid-column: 1/-1; }
+  .silicus .barline b { grid-column: 2; grid-row: 1; }
+}
+@media screen and (max-width: 460px) {
+  .illustrated-post .art-meta .m:last-child, .illustrated-post .art-meta .sep:nth-last-child(2) { display: none; }
+}
+@media screen and (max-width: 380px) {
+  body:has(.illustrated-post) .nav .brand-name { width: 69px; line-height: 1.2; }
+  .silicus .trace { padding-inline: 11px; }
+  .silicus .linelab { font-size: 12px; }
+  .silicus .skey { font-size: 12px; gap: 10px 3%; }
+  .silicus .skey span { gap: 6px; }
+  .silicus .stotal { font-size: 12px; }
+  .silicus .stotal strong { font-size: 26px; }
+  .silicus .sexplain { font-size: 13.5px; }
+  .silicus .sgrid { gap: 2px; }
+  .silicus .comparisons button { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.illustrated-post) { scroll-behavior: auto; }
+}
+
+@media screen and (min-width: 736px) {
+  .silicus .viewer .figtitle { padding-top: 9px; }
+}
+
+/* Keep both sides of each interactive comparison on paper. */
+@media print {
+  body:has(.illustrated-post) {
+    --t-hi: #122338; --t-body: #243447; --t-mid: #43536a; --t-lo: #4d6374;
+    --ground: #fff; --ground-2: #fff; --surface: #f5f8fb; --line: #cad4dc; --line-strong: #96a9bc;
+    --info: #126392; --urgent: #9b560b; --ok: #007953;
+    background: white; font: 11pt/1.48 var(--font-sans);
+  }
+  body:has(.illustrated-post) :is(.nav,.foot), .illustrated-post .reader-tools,
+  .illustrated-post.js .enhance, .silicus dialog, .silicus .article-end, .silicus .slegend .sfocus { display: none; }
+  .illustrated-post, .illustrated-post .reader { padding: 0; }
+  .illustrated-post .art-head { padding: 0 0 1em; margin: 0 0 1.5em; }
+  .illustrated-post .art-meta { gap: 7px; }
+  .illustrated-post .art-meta .sep:nth-last-child(2) { display: none; }
+  .illustrated-post .art-meta .m:last-child { flex-basis: 100%; }
+  .illustrated-post h1.art-title { font-size: 24pt; }
+  .illustrated-post .art-intro, .silicus .story .opening { font-size: 12pt; }
+  .illustrated-post .art-cover { background: transparent; }
+  .illustrated-post .art-cover .cityname { fill: #102537; }
+  .illustrated-post .prose h2 { margin-top: 1.6em; padding-top: .9em; font-size: 16pt; break-after: avoid; }
+  .silicus .wide, .silicus blockquote, .silicus .endmatter li { break-inside: avoid; }
+  .silicus .wide { margin: 1.5em auto; font-size: 10.5pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .silicus .wide .figtitle { font-size: 14pt; }
+  .silicus .wide .fig-note { font-size: 9.5pt; }
+  .silicus .viewer .panel, .silicus .viewer .panel[hidden] {
+    display: grid !important; grid-template-columns: 1.7fr 1fr; gap: 14px; padding: 10px;
+  }
+  .silicus .viewer .shotnotes li { font-size: 9.5pt; }
+  .silicus .viewer .shotnotes li + li { margin-top: 9px; }
+  .silicus .viewer .shotnotes h3 { font-size: 13pt; }
+  .silicus .outcome[hidden] { display: block !important; }
+  .silicus .comparisons { padding-top: 0; margin-top: 16px; }
+  .silicus .outcome p { min-height: 0; margin-bottom: 12px; }
+  .silicus .barline { margin: 9px 0; }
+  .silicus .stage.fault { background: #fff5e8; }
+  .silicus .loop .stage { font-size: 10pt; }
+  .silicus .stage .mono { font-size: 8pt; }
+  .silicus .wide { --hot: #e39c25; }
+  .silicus .stag.mono, .silicus .stage.fault .mono, .silicus .annotation strong { color: #854607; }
+  .silicus .endmatter { font-size: 10pt; }
+}

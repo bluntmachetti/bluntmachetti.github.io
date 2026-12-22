@@ -1,0 +1,35 @@
+<figure class="wide routes" id="routes" aria-labelledby="routelabel">
+ <figcaption class="figtitle" id="routelabel"><span class="mono fignum">Fig. 04</span><span>One specialist, two recovery routes</span></figcaption>
+ <div class="routebox">
+ <div class="flow" role="img" aria-label="A specialist can activate one of two routes for the bank. Route A uses a host affected by the outage. Route B avoids that host but has limited capacity. Both are assessed by the settlement record.">
+ <div class="stream"><div class="miniicon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 55" fill="#102536" stroke="#85c9f2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 27L26 15L52 28V38L30 50L4 37Z" fill="#1c5177"/><path d="M4 29L30 42L52 30M30 41V49" fill="none"/><path d="M4 20L26 8L52 21L30 33Z"/><path d="M4 20V26L30 39L52 27V21L30 33Z" fill="#235172"/><path d="M16 14L42 27V33L36 36V30L10 17Z" fill="#ffbb58"/><path d="M30 33V39"/><ellipse transform="rotate(25 33 18)" cx="33" cy="18" rx="5.5" ry="3" fill="#9ac4b4"/></svg></div><b>20 payments</b><small>Priority payments</small></div>
+ <div class="split"><svg viewBox="0 -5 100 130" aria-hidden="true" preserveAspectRatio="none"><path d="M0 60H40V2H99M40 60V118H99M91 7L99 2L91 0M91 113L99 118L91 120" fill="none" stroke="#469ece" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+ <div class="lanes">
+  <div><span class="tag">A</span><div><b>Shared host</b><small>Affected by the outage</small></div></div>
+  <div><span class="tag">B</span><div><b>Independent backup</b><small>Limited capacity</small></div></div>
+ </div>
+ <div class="join"><svg viewBox="0 -5 100 130" aria-hidden="true" preserveAspectRatio="none"><path d="M0 2H60V118H0M60 60H98M89 55L98 60L89 65" fill="none" stroke="#469ece" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+ <div class="stream"><div class="miniicon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 55" fill="#102536" stroke="#85c9f2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9 9H37L45 17V49H9Z" fill="#224b6b"/><path d="M14 5H37L45 13V44H14Z"/><path d="M37 5V13H45M20 17H32M20 23H37M20 29H28M20 35H28" fill="none"/><circle cx="40" cy="37" r="12" fill="#469ece"/><path d="M34 37L38 41L46 32" stroke="#fff" stroke-width="2.4" fill="none"/></svg></div><b>Settled in time?</b><small>Check the ledger</small></div>
+ </div>
+ <div class="comparisons">
+  <div class="switch enhance" role="group" aria-label="Compare recovery timings">
+  <button type="button" data-panel="timing1" aria-controls="timing1" aria-pressed="true">Original timings</button><button type="button" data-panel="timing2" aria-controls="timing2" aria-pressed="false">Change the timings</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+  <div class="panel outcome" id="timing1">
+    <h3>Original timings</h3>
+    <p>The independent route could start soon enough to get all 20 priority payments through.</p>
+    <div class="barline"><span>A · Shared host</span><div class="units" aria-hidden="true">{% for payment in (1..20) %}<span></span>{% endfor %}</div><b aria-label="0 of 20 payments on time">0 / 20</b></div>
+    <div class="barline"><span>B · Independent backup</span><div class="units" aria-hidden="true">{% for payment in (1..20) %}<span class="hit"></span>{% endfor %}</div><b aria-label="20 of 20 payments on time">20 / 20</b></div>
+  </div>
+  <div class="panel outcome" id="timing2">
+    <h3>Faster clearance, slower backup</h3>
+    <p>When external clearance was quicker and the independent route took longer to start, the shared route did better.</p>
+    <div class="barline"><span>A · Shared host</span><div class="units" aria-hidden="true">{% for payment in (1..20) %}<span class="hit"></span>{% endfor %}</div><b aria-label="20 of 20 payments on time">20 / 20</b></div>
+    <div class="barline"><span>B · Independent backup</span><div class="units" aria-hidden="true">{% for payment in (1..10) %}<span class="hit"></span>{% endfor %}{% for payment in (1..10) %}<span></span>{% endfor %}</div><b aria-label="10 of 20 payments on time">10 / 20</b></div>
+  </div>
+  </div>
+ </div>
+ </div>
+ <div class="fig-note"><span class="dot"></span><span>Each square represents one priority payment. The filled squares settled on time. This was a synthetic comparison of two procedures. No language model chose between them.</span></div>
+</figure>

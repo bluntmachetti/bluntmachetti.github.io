@@ -1,11 +1,14 @@
 ---
 layout: default
 ---
-<div class="wrap-narrow">
-  <article class="reader">
+<div class="wrap-narrow{% if page.cover_art %} illustrated-post{% endif %}">
+  <article class="reader"{% if page.cover_art %} id="top"{% endif %}>
+    {% if page.reader_tools %}<div class="reader-tools">{% endif %}
     <a class="backlink" href="{{ '/' | relative_url }}"><span class="arr">←</span> Home</a>
+    {% if page.reader_tools %}{% include {{ page.reader_tools }} %}</div>{% endif %}
 
     <header class="art-head">
+      {% if page.cover_art %}<div class="art-copy">{% endif %}
       <div class="art-meta">
         {% if page.log %}<span class="art-code">LOG-{{ page.log }}</span>{% endif %}
         <span class="m">{{ page.date | date: "%Y.%m.%d" }}</span>
@@ -13,11 +16,16 @@ layout: default
         <span class="sep">·</span>
         <span class="m">{{ site.author.name }}</span>
       </div>
-      <h1 class="art-title">{{ page.title }}</h1>
+      <h1 class="art-title">{{ page.display_title | default: page.title }}</h1>
+      {% if page.cover_art %}<p class="art-intro">{{ page.summary }}</p>{% endif %}
       {% if page.flags %}
       <div class="art-tags">
         {% for f in page.flags %}<span class="flag {{ f.kind }}">{{ f.text }}</span>{% endfor %}
       </div>
+      {% endif %}
+      {% if page.cover_art %}
+      </div>
+      <div class="art-cover">{% include {{ page.cover_art }} %}</div>
       {% endif %}
     </header>
 

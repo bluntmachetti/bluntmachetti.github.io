@@ -1,0 +1,31 @@
+<figure class="wide viewer" id="fig-screens" aria-labelledby="viewlabel">
+  <figcaption id="viewlabel" class="figtitle"><span class="mono fignum">Fig. 03</span><span>Two views of the simulation</span></figcaption>
+  <div class="switch enhance" role="group" aria-label="Choose a screenshot">
+    <button type="button" data-panel="cityshot" aria-controls="cityshot" aria-pressed="true">The city</button><button type="button" data-panel="bankshot" aria-controls="bankshot" aria-pressed="false">A bank</button>
+  </div>
+  <div class="panel" id="cityshot">
+    <div class="shot">
+     {% include silicus/new-london.html %}
+     <span aria-hidden="true" class="pin" style="left:25%;top:28%">1</span><span aria-hidden="true" class="pin" style="left:42%;top:56%">2</span><span aria-hidden="true" class="pin" style="left:38%;top:8%">3</span>
+     <button type="button" class="zoom enhance" aria-label="Enlarge the New London screenshot"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></button>
+    </div>
+    <div class="shotnotes"><h3>New London</h3><ol>
+     <li>The workforce is <b>125,801</b>. That’s the headcount I modelled. Imagine the bill if I’d given each of them an LLM.</li>
+     <li>Each dot is an organisation. This example has <b>60</b> of them, running <b>1,000 services</b>.</li>
+     <li>There are <b>108 dependencies</b> between organisations. A problem can travel beyond the company where it starts.</li>
+    </ol></div>
+  </div>
+  <div class="panel" id="bankshot">
+    <div class="shot">
+     {% include silicus/bank-replay.html %}
+     <span aria-hidden="true" class="pin" style="left:27.5%;top:42%">1</span><span aria-hidden="true" class="pin" style="left:54%;top:33%">2</span><span aria-hidden="true" class="pin" style="left:91%;top:35%">3</span>
+     <button type="button" class="zoom enhance" aria-label="Enlarge the bank replay screenshot"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></button>
+    </div>
+    <div class="shotnotes"><h3>Banking Corp 1</h3><ol>
+     <li>At tick 9,300, three executives propose a technology strategy. Two pick the same service.</li>
+     <li>The lines show how <b>15 services</b> depend on each other and on the five providers below.</li>
+     <li>The replay reports <b>no structural changes</b> in this window. I still have to check what those proposals achieved.</li>
+    </ol></div>
+  </div>
+  <div class="fig-note"><span class="dot"></span><span>These are separate examples from my interface. New London is a generated city. The bank view is a replay from another run.</span></div>
+</figure>

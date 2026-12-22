@@ -1,0 +1,41 @@
+<figure class="wide survival" id="survival" aria-labelledby="survival-title">
+ <figcaption class="figtitle" id="survival-title"><span class="mono fignum">Fig. 02</span><span>What happens to the other 99?</span></figcaption>
+ <div class="survival-board">
+  <div class="srun">
+   <div class="scase">
+    <div class="mono stag">July result</div>
+    <div class="stotal"><strong>69</strong> survivors</div>
+    <div class="sgrid" aria-hidden="true">{% for mark in (1..65) %}<i class="steady"></i>{% endfor %}<i class="closed"></i>{% for mark in (1..4) %}<i class="steady"></i>{% endfor %}{% for mark in (1..30) %}<i class="closed"></i>{% endfor %}</div>
+    <span class="sexplain">Of the 100 organisations, 31 ran out of money.</span>
+   </div>
+   <div class="scase">
+    <div class="mono stag">Example A</div>
+    <div class="stotal"><strong>70</strong> survivors</div>
+    <div class="sgrid" aria-hidden="true">{% for mark in (1..65) %}<i class="steady"></i>{% endfor %}<i class="gain"></i>{% for mark in (1..4) %}<i class="steady"></i>{% endfor %}{% for mark in (1..30) %}<i class="closed"></i>{% endfor %}</div>
+    <span class="sexplain">The firm stays afloat, as do all 69 original survivors.</span>
+   </div>
+   <div class="scase">
+    <div class="mono stag">Example B</div>
+    <div class="stotal"><strong>69</strong> survivors</div>
+    <div class="sgrid" aria-hidden="true">{% for mark in (1..64) %}<i class="steady"></i>{% endfor %}<i class="loss"></i><i class="gain"></i>{% for mark in (1..4) %}<i class="steady"></i>{% endfor %}{% for mark in (1..30) %}<i class="closed"></i>{% endfor %}</div>
+    <span class="sexplain">The firm survives. One of the original 69 goes under.</span>
+   </div>
+   <div class="scase">
+    <div class="mono stag">Example C</div>
+    <div class="stotal"><strong>68</strong> survivors</div>
+    <div class="sgrid" aria-hidden="true">{% for mark in (1..63) %}<i class="steady"></i>{% endfor %}<i class="loss"></i><i class="loss"></i><i class="gain"></i>{% for mark in (1..4) %}<i class="steady"></i>{% endfor %}{% for mark in (1..30) %}<i class="closed"></i>{% endfor %}</div>
+    <span class="sexplain">The firm survives. Two of the original 69 go under.</span>
+   </div>
+  </div>
+  <div class="slegend">
+   <div class="skey">
+    <span><i class="steady" aria-hidden="true"></i>Still active</span>
+    <span><i class="closed" aria-hidden="true"></i>Out of money</span>
+    <span><i class="gain" aria-hidden="true"></i>Now survives</span>
+    <span><i class="loss" aria-hidden="true"></i>Now fails</span>
+   </div>
+   <label class="sfocus"><input id="show-changes" type="checkbox"> Highlight changes</label>
+  </div>
+ </div>
+ <div class="fig-note"><span class="dot"></span><span>Each organisation occupies the same spot in all four grids. The July result is from the simulation. <b>Examples A, B and C are hypothetical.</b></span></div>
+</figure>

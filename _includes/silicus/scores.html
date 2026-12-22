@@ -1,0 +1,12 @@
+<figure class="wide experiment" id="fig-scores" aria-labelledby="dotlabel">
+ <figcaption class="figtitle" id="dotlabel"><span class="mono fignum">Fig. 05</span><span>How much room was there to improve?</span></figcaption>
+ <div class="plot">
+ <div class="dotmatrix" role="img" aria-label="243 settings grouped by score gap. In 213 there was no gap, in 25 the gap was positive but below 5 points, and in 5 it was at least 5 points.">{% for mark in (1..243) %}<i aria-hidden="true"></i>{% endfor %}</div>
+ <div class="key">
+ <div><b>213</b><span>Exact tie</span></div>
+ <div><b>25</b><span>Less than 5 points behind</span></div>
+ <div><b>5</b><span>At least 5 points behind</span></div>
+ </div>
+ </div>
+ <div class="fig-note"><span class="dot"></span><span>Each dot is one setting, grouped by the gap in the weighted score for on-time payments, on a 100-point scale. I tuned the rule separately for each setting and gave it the true outage probabilities.</span></div>
+</figure>

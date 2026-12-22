@@ -1,0 +1,219 @@
+---
+layout: post
+title: "Agentic organisations and the rise of Homo silicus"
+display_title: 'Agentic organisations and the rise of <em>Homo silicus</em>'
+date: 2026-12-22 12:00:00 +0000
+description: "I set out to see whether a team of AI agents could run an organisation and ended up building an economy. Field notes on a very full inbox, a bank with a backup and a few mistakes of my own."
+category: writing
+log: "003"
+read: "15 min"
+permalink: /writing/agentic-organisations/
+summary: "I wanted to find out if a team of AI agents could run an organisation. Somewhere along the line I ended up building an economy."
+excerpt: "I wanted to find out if a team of AI agents could run an organisation. Somewhere along the line I ended up building an economy."
+flags:
+  - text: "personal"
+    kind: ok
+  - text: "simulation"
+    kind: warn
+cover_art: silicus/city.svg
+reader_tools: silicus/controls.html
+---
+
+<div class="silicus">
+<div class="story" id="story">
+<p class="opening">In August, one of my simulated organisations stopped completing work. I say “stopped completing work” because, going by the amount of activity I could see, everybody was extremely busy.</p>
+
+<p>There were 1,206 items in the inbox.</p>
+
+<p>I’ve spent enough time in large organisations to recognise some of this behaviour. What I hadn’t bargained for was how much of it I’d managed to recreate in code.</p>
+
+<section aria-labelledby="hypothesis">
+<h2 id="hypothesis">Why an entire organisation?</h2>
+<p>Almost a year ago, I started a personal project with what I thought was a fairly simple hypothesis. Give a sufficiently capable team of AI agents an existing organisation to run and they would organise themselves, get it into good health and then start improving its performance.</p>
+
+<p>So why an entire organisation when I could have started with a personal assistant?</p>
+
+<p>Well, an assistant could help me put together a very good business case for funding a project. It could do the same for four of my colleagues. There’s enough money for two projects and, as it turns out, three of us need the same engineer.</p>
+
+<p>It’s what happens at that meeting that interests me.</p>
+
+<p>In my day job I’ve seen how much influence the structure of an organisation can have on a technical decision. I’ve also seen how much influence somebody’s personal preference for a particular technology can have. Mine included.</p>
+
+<p>I was curious to see what would happen if I took the people out of the decision-making process. Would the agents cut through the politics, agree on what needed doing and get on with it, within budget?</p>
+
+<p>By an agent, I mean software that uses a large language model (LLM) to work towards a goal. It can use tools, see what happened and decide what to do next. In a paper I came across, John Horton and his co-authors use the term <a href="#ref-homo"><i>Homo silicus</i></a> for an LLM acting as a stand-in for a human in an economic experiment.</p>
+
+<p>I wondered if a group of them could do a better job. And could you have a team of very capable agents and still end up with a fairly incompetent organisation?</p>
+
+<p>Take a bank. Can it pay its staff, keep services running, manage its risks and meet its obligations? That’s what I mean by <strong>organisational health</strong>. Can it attract more customers, improve those services and make better use of its resources? That’s where I’d start looking at <strong>performance</strong>.</p>
+
+<p>I’d assumed the agents would tackle those things in that order. Come to think of it, we don’t always do that ourselves.</p>
+</section>
+
+<section aria-labelledby="inbox">
+<h2 id="inbox">Back to that inbox</h2>
+<p>One of the rabbit holes I went down was to take the setup of my own small operation, model the services it depended on and give a team of agents some work to do. They even had a direct line to the person running the company. Me.</p>
+
+<p>The simulation advances in steps, which I call ticks. Each decision can change what the next person has to deal with. If I leave it running overnight, the organisation I come back to in the morning has to live with the decisions it made while I was asleep.</p>
+
+<p>In that August run, the last item marked as done was at tick 1,781. By the time I paused the run at tick 2,641, nothing else had been completed.</p>
+
+{% include silicus/inbox.html %}
+
+<p>In one snapshot I counted <strong>802 attempts to create work</strong> and <strong>six attempts to claim existing work</strong>. Basically, I’d built an organisation that was very good at generating work for somebody else.</p>
+
+<p>Before I got too carried away with the parallels, I had a look at my code. I’d put a limit on the amount of work the organisation could have open. I’d applied it when an agent created a task. I’d missed the other way work got into the inbox. My simulation was quite happily generating incoming requests and adding them to a queue the agents were being told was full.</p>
+
+<p>That one was on me.</p>
+
+<p>There was another behaviour I found particularly interesting. Over 218 ticks, the CEO and CFO between them tried to initiate a technology strategy 123 times. I’d given them access to previous decisions. I’d even shown them the messages telling them they were trying to open a duplicate.</p>
+
+<p>What worked was a fairly unexciting bit of code that stopped them opening another one while the first was still open.</p>
+
+<p>I’d given the agents a memory. I could even see the relevant bit of history in front of them. So, had the organisation learnt anything? I knew I had. I was less sure about the organisation.</p>
+</section>
+
+<section aria-labelledby="world">
+<h2 id="world">How did I end up building an economy?</h2>
+<p>Try answering a fairly innocuous question. Is my bank doing well?</p>
+
+<p>If I give it a fixed income every week, I’ve already supplied a good part of the answer. If it’s going to grow by attracting customers, where do those customers come from? If they’ve moved from another bank, what happens to that bank? And if both banks buy their payments service from the same supplier, what happens when the supplier has a bad day?</p>
+
+<p>Each time I tried to answer one of these questions I ended up building a bit more of the world outside the organisation.</p>
+
+<p>I started out thinking there’d be a point at which, given enough information and a budget, things would settle down. These days I lean more towards <a href="#ref-arthur">complexity economics</a>. By the time one organisation has adjusted its strategy, the others may have changed the very conditions it was responding to.</p>
+
+<p>I call the simulation Arena. I can generate a world with organisations of different sizes, their teams, services and suppliers, and give them a finite amount of customer demand to compete for. For some sectors I used <a href="#ref-ons">UK Office for National Statistics data</a> to estimate who buys what from whom. In a separate experiment I went as far as modelling households, so the people on the payroll could also be customers.</p>
+
+<p>I did say I went down a few rabbit holes.</p>
+
+<p>One useful side effect of building the economy is that in some worlds I can work out which organisations are likely to run out of money before I put an LLM anywhere near them.</p>
+
+<p>In July I tried this with 100 organisations. I used the starting figures to estimate how long each one’s money would last, then let the world run for 3,000 ticks with scripts making all the decisions. At the end, 69 were still operating. The 31 that ran out of money were exactly the 31 I’d identified.</p>
+
+<p>Now, suppose I go back to the beginning, pick one of those 31 and give an LLM the finance director’s job. Can it keep the business going?</p>
+<blockquote><p>And if it does, do I end up with <strong>70 survivors, or a different 69?</strong></p></blockquote>
+
+
+{% include silicus/survival.html %}
+
+
+<p>If my new finance director helps the firm win enough business to stay afloat, I’d quite like to know where that business came from. It might have been keeping somebody else afloat.</p>
+
+<p>That’s partly why I was interested in <a href="#ref-pokhara">a study set in Pokhara, Nepal</a>. The researchers put 100 AI agents into a simulation of the town’s lakeside economy. With twelve times as much tourist demand, businesses took in about 4.6 times as much revenue as in the baseline simulation. Wages barely moved. Only 0.3% of the menu items ever changed price.</p>
+
+<p>It’s quite easy to look at a single agent running a business and follow the logic of its decisions. I find it considerably harder to explain what happens when you put a hundred of them together.</p>
+
+
+{% include silicus/screens.html %}
+
+</section>
+<section aria-labelledby="bank">
+<h2 id="bank">What happens inside the bank?</h2>
+<p>I use a mixture of agents and scripts. A seat is simply a role with some information, a set of decisions it’s allowed to make and a budget. I can put a language model in that seat or give it a few rules to follow. Scripts do most of the work. I’ve tended to put the LLMs in the executive roles, although I’m still working out whether that’s the best use of my money.</p>
+
+<p>An agent can see how the bank is doing, what customers are buying and how its competitors are getting on. I also give it a limit on how much time it can spend thinking about a decision.</p>
+
+<p>Underneath this sits an enterprise architecture simulator I built. It keeps a map of what depends on what. Say the technology team wants to move a service to another region. It can try out the move, see which other services would be affected and estimate the cost. If it goes ahead, that’s the map the bank inherits the next time a region goes down. I even built an adapter to compare what the simulator predicted with what happens when you move a workload between AWS regions.</p>
+
+<p>My interest in cyber resilience has a lot to do with why I built this part. During an incident, telling me the payments service is back up is useful. If I’m expecting my salary today, I have a slightly different question.</p>
+<blockquote class="aside-line"><p>Did the money arrive?</p></blockquote>
+<p>In one rehearsal I gave a simulated bank two ways of dealing with a failure. One recovery route depended on the same host that had failed. The other was independent, but could handle fewer payments. Both needed the same specialist to get them going.</p>
+
+<p>I ran the two procedures separately and checked the settlement record to see how many of the 20 priority payments actually made the deadline.</p>
+
+{% include silicus/routes.html %}
+
+<p>With the original timings, the shared route missed every deadline and the independent one met all 20. I then made external clearance quicker and the independent backup slower to activate. The shared route got all 20 through. The independent one managed ten.</p>
+
+<p>Now imagine an agent diligently following a playbook written on the back of the first exercise. At what point should it decide the playbook is wrong?</p>
+</section>
+
+<section aria-labelledby="cost">
+<h2 id="cost">Does the LLM earn its keep?</h2>
+<p>I’ve always said each LLM seat has to earn its keep. I’d assumed that with a sufficiently capable model this would be fairly straightforward.</p>
+
+<p>Take a variation of the payments problem. You’re unsure how long the outage will last. Do you switch to the backup now, or wait a few minutes? How long do you wait before switching back?</p>
+
+<p>Before spending any money getting models to answer these questions, I wanted to see how much room there was for improvement over a few simple rules. I tried 243 combinations of conditions and, for each one, compared the best simple rule I could find with the best possible strategy given the information available to the incident lead.</p>
+
+{% include silicus/scores.html %}
+
+<p>In 213 cases the simple rule matched the best possible score. In another 25 it was less than five points behind. I stopped there, without making a single call to an LLM.</p>
+
+<p>There’s a fairly big caveat. I’d given the rules the odds of recovery, a luxury I’ve rarely had during an incident. I’d be interested to see what happens when the information is incomplete, contradictory or quite simply wrong.</p>
+
+<p>I’d also like to see if the agents will write their own tools for the calculations they keep doing. When time is tight, will they use a tool they’ve already tested? And will the next person in the role even know it exists?</p>
+</section>
+
+<section aria-labelledby="wrong">
+<h2 id="wrong">What I got wrong</h2>
+<p>I’ve used the word “decision” quite liberally. There’s a piece of software between the model and the world that decides what the agent gets to see, interprets its answer and applies the change. I refer to this as the harness. I wrote it, so naturally I assumed it worked.</p>
+
+<p>In December I came back to the survival question, this time in a different world. I picked a struggling firm with the rather imaginative name of Asset Management Corp 10. Could I keep it afloat with an AI chief executive and finance director?</p>
+
+<p>With scripts in both seats, the firm went bust at tick 213. I put Claude in both seats and ran it three times.</p>
+
+<p>It went bust at tick 230. All three times. Even the closing balance was identical, down to the last penny of my made-up money.</p>
+
+<p>In one of those runs the chief executive tried to cut staff ten times. My code rejected all ten requests. The agent was telling me what fraction of the workforce to let go. My code expected a number of people. It would have helped if I’d mentioned that.</p>
+
+<p>I changed how I described and checked the decisions. The firm then made it to tick 400 in both Claude runs and in the Qwen run.</p>
+
+<p>There was a slight problem with giving the models credit for the rescue. <strong>The firm now survived with the scripts as well.</strong> I’d taken a number of approvals off the list of things the executives could do. Apparently I’d been keeping the scripts busy approving things that had no effect.</p>
+
+<p>So what happened to the other firms? Under the revised rules, nobody went bust in any of the four runs. But in each run with AI executives, 21 <em>other</em> organisations finished with a different balance from the one they had under the scripts.</p>
+
+{% include silicus/balances.html %}
+
+<p>I started out wondering if I could save Firm 10. I’d now quite like to know what happened at Firm 5.</p>
+
+<p>In one test, two situations that called for opposite decisions looked identical to the CFO. The information that distinguished them had disappeared before the model was asked to do anything. I could have spent a fair amount of money trying different models on that problem.</p>
+
+<p>In another run I found 1,257 accepted decisions to set the compliance budget. The budget had stubbornly remained at 50,000. It took a while to work out who had the last word.</p>
+
+{% include silicus/budget.html %}
+
+<p>The annoying bit was that I’d already written the fix. There was a switch to give one role sole control of the budget. I’d left it off.</p>
+
+<p>In November I tried comparing a generalist with a team of specialists. Between them they scored zero on 20 tasks involving how to divide up resources. When I read the answers, 18 contained the right number. I’d left the required answer format out of the instructions and hardcoded it into the script I was comparing them with.</p>
+
+<p>I had to throw out the comparison. I’d have quite liked to know the answer to that one.</p>
+</section>
+
+<section aria-labelledby="next">
+<h2 id="next">What happens when ten things go wrong at once?</h2>
+<p>So, back to my original hypothesis. Can a team of agents organise itself and get a business into good health?</p>
+
+<p>I’m still on the fence.</p>
+
+<p>I’ve seen agents make decisions that change a simulated organisation and contribute to resolving individual infrastructure problems. In most of those experiments, I gave them their roles, decided what they could see and specified who was allowed to do what. In other words, I’d already done quite a bit of the organising.</p>
+
+<p>What I’d like to do next is start with an organisation that’s already in trouble. Give it ten concurrent problems in a simulated week, a limited budget and fewer people than it needs to deal with everything. See which problems it deliberately leaves alone, who makes that call and whether the business can still pay its bills the following week.</p>
+
+<p>Then take out the agent that did most of the useful work and run it again.</p>
+
+<p>Did anyone write down what worked? Does the team use it? Does it spot when the advice is out of date? And once I let the agents approach other organisations directly, will it occur to anyone to ask somebody else for help?</p>
+
+<p>When I started, I was curious to see how much organisational dysfunction would disappear if I removed the people. Having spent the best part of a year putting some of it back in, I’m beginning to wonder how much of it comes with the way we organise the work.</p>
+
+<p>In the meantime, I’d quite like somebody to pick up one of those 1,206 items.</p>
+</section>
+</div>
+<footer class="endmatter" id="notes">
+<h2>Sources and notes</h2>
+<p class="endintro">The inbox figures come from one August run. The activity counts are snapshots from a rolling log. The compliance budget problem turned up in a separate run. In July, survival meant an organisation was still active at tick 3,000. The bank rehearsal and the 243-setting study were separate, scripted experiments with different workloads. Neither tested whether an LLM could beat a person.</p>
+
+<p class="endintro rehnote">The December asset manager runs were rehearsals in a different world. I compared each version of the rules with its own scripted run. I counted another organisation’s balance as different if the gap exceeded one unit of simulated money. I haven’t traced the cause of those differences or established that they’d hold up in other worlds.</p>
+<ol>
+<li id="ref-homo"><a href="https://doi.org/10.3386/w31122">Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?</a><span>John J. Horton, Apostolos Filippas and Benjamin S. Manning. NBER Working Paper 31122, revised February 2026.</span></li>
+<li id="ref-arthur"><a href="https://sites.santafe.edu/~wbarthur/complexityeconomics.htm">Complexity Economics</a><span>W. Brian Arthur on how agents adapt to the circumstances they collectively create.</span></li>
+<li id="ref-ons"><a href="https://www.ons.gov.uk/releases/inputoutputsupplyandusetables">Input-output supply and use tables</a><span>Office for National Statistics, Blue Book 2025. I used 2023 buyer shares for selected sectors. The city itself is fictional.</span></li>
+<li id="ref-pokhara"><a href="https://arxiv.org/abs/2609.11108">But How Would AI Agents Run a Town’s Economy?</a><span>Sajal Regmi, Siddhartha Pudasaini and Chetan Phakami Pun. Preprint, September 2026.</span></li>
+<li id="ref-recovery"><a href="https://redoubtlabs.io/research/decisions-under-disruption/">Decisions under disruption</a><span>Redoubt Labs. Further reading on operational recovery and economic viability.</span></li>
+</ol>
+</footer>
+<div class="article-end"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+
+{% include silicus/viewer.html %}
+</div>
