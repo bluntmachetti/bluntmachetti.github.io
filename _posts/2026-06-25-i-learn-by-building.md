@@ -4,6 +4,7 @@ title: "I Learn by Building"
 date: 2026-06-25 12:00:00 +0000
 description: "Why I use hackathons and public build logs as laboratories for AI-native resilience systems."
 category: writing
+permalink: /writing/i-learn-by-building/
 log: "001"
 read: "6 min"
 summary: "Hackathons give me a deadline, a constraint, and a reason to turn an abstract idea into something testable. The outputs may look like separate projects — but they are all probes into the same question."
