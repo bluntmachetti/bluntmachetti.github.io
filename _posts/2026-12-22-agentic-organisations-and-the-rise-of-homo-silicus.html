@@ -62,9 +62,11 @@ reader_tools: silicus/controls.html
 
 <p>In one snapshot I counted <strong>802 attempts to create work</strong> and <strong>six attempts to claim existing work</strong>. Basically, I’d built an organisation that was very good at generating work for somebody else.</p>
 
-<p>Before I got too carried away with the parallels, I had a look at my code. I’d put a limit on the amount of work the organisation could have open. I’d applied it when an agent created a task. I’d missed the other way work got into the inbox. My simulation was quite happily generating incoming requests and adding them to a queue the agents were being told was full.</p>
+<p>Before I got too carried away with the parallels, I had a look at my code. I’d set a limit of 200 open tasks across the organisation. I’d applied it when an agent created a task. I’d missed the other way work got into the inbox. My simulation was quite happily generating incoming requests and adding them to a queue the agents were being told was full.</p>
 
 <p>That one was on me.</p>
+
+<p>Then I did the arithmetic. I’d set the simulation up to generate requests at roughly 13 times the rate at which the team was finishing tasks. Even with the limit in place, I’d still have to decide whose work could wait.</p>
 
 <p>There was another behaviour I found particularly interesting. Over 218 ticks, the CEO and CFO between them tried to initiate a technology strategy 123 times. I’d given them access to previous decisions. I’d even shown them the messages telling them they were trying to open a duplicate.</p>
 
@@ -202,7 +204,11 @@ reader_tools: silicus/controls.html
 </div>
 <footer class="endmatter" id="notes">
 <h2>Sources and notes</h2>
-<p class="endintro">The inbox figures come from one August run. The activity counts are snapshots from a rolling log. The compliance budget problem turned up in a separate run. In July, survival meant an organisation was still active at tick 3,000. The bank rehearsal and the 243-setting study were separate, scripted experiments with different workloads. Neither tested whether an LLM could beat a person.</p>
+<p class="endintro">This is an independent personal research project. No employer systems, proprietary data or confidential information were used in these experiments.</p>
+
+<p class="endintro">The inbox figures come from one August run. The activity counts are snapshots from a rolling log. For the rate comparison, I used the full 2,641 ticks. At the settings I’d chosen, I’d expect about 1,660 incoming requests over that period. The team completed 123 tasks.</p>
+
+<p class="endintro">The compliance budget problem turned up in a separate run. In July, survival meant an organisation was still active at tick 3,000. The bank rehearsal and the 243-setting study were separate, scripted experiments with different workloads. Neither tested whether an LLM could beat a person.</p>
 
 <p class="endintro rehnote">The December asset manager runs were rehearsals in a different world. I compared each version of the rules with its own scripted run. I counted another organisation’s balance as different if the gap exceeded one unit of simulated money. I haven’t traced the cause of those differences or established that they’d hold up in other worlds.</p>
 <ol>
