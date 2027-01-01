@@ -7,6 +7,7 @@ category: writing
 permalink: /writing/i-learn-by-building/
 log: "001"
 read: "6 min"
+feedback_discussion_key: "essay:i-learn-by-building"
 summary: "Hackathons give me a deadline, a constraint, and a reason to turn an abstract idea into something testable. The outputs may look like separate projects — but they are all probes into the same question."
 flags:
   - text: "personal"

@@ -12,6 +12,16 @@ links:
   linkedin: "https://www.linkedin.com/in/kehindeademolu"
   x: "https://x.com/kennyademolu"
   redoubt: "https://redoubtlabs.io"
+# Article feedback uses the existing Redoubt Labs collaboration form.
+# Giscus stays disabled until Discussions, the dedicated category and app are configured.
+feedback:
+  private_contact_url: "https://redoubtlabs.io/#collaborate"
+  giscus:
+    enabled: false
+    repo: "bluntmachetti/bluntmachetti.github.io"
+    repo_id: "R_kgDOTFC9rg"
+    category: "Article feedback"
+    category_id: ""
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
