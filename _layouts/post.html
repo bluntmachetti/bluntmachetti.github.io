@@ -32,5 +32,9 @@ layout: default
     <div class="prose">
       {{ content }}
     </div>
+
+    {% unless page.feedback_placement == 'before_references' %}
+      {% include article-feedback.html %}
+    {% endunless %}
   </article>
 </div>

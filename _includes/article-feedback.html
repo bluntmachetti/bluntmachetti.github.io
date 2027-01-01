@@ -1,0 +1,52 @@
+{% unless page.feedback == false or page.path contains '_drafts/' %}
+  {% assign discussion = site.feedback.giscus %}
+  {% assign giscus_ready = false %}
+  {% if discussion.enabled == true and discussion.repo != blank and discussion.repo_id != blank and discussion.category != blank and discussion.category_id != blank and page.feedback_discussion != false %}
+    {% assign giscus_ready = true %}
+  {% endif %}
+  {% assign discussion_key = page.feedback_discussion_key | default: page.url %}
+  <section class="article-feedback" id="feedback" aria-labelledby="feedback-title">
+    <h2 id="feedback-title">{{ page.feedback_heading | default: "What am I missing?" | escape }}</h2>
+    {% if page.feedback_paragraphs %}
+      {% for paragraph in page.feedback_paragraphs %}<p>{{ paragraph | escape }}</p>{% endfor %}
+    {% else %}
+      <p>If you think I've missed something, drawn the wrong conclusion or overlooked an approach worth comparing against, I'd genuinely like to hear from you.</p>
+      <p>And if you've tried something similar, I'd especially welcome details about what worked, what didn't, and how you measured it.</p>
+    {% endif %}
+    <div class="feedback-actions">
+      {% if giscus_ready %}
+        <details class="feedback-channel feedback-discussion"
+                 data-repo="{{ discussion.repo | escape }}"
+                 data-repo-id="{{ discussion.repo_id | escape }}"
+                 data-category="{{ discussion.category | escape }}"
+                 data-category-id="{{ discussion.category_id | escape }}"
+                 data-term="{{ discussion_key | escape }}">
+          <summary class="feedback-action">Join the discussion</summary>
+          <p class="feedback-help">Public comments use GitHub Discussions. Opening this panel loads Giscus from a third party; posting requires a GitHub account. Don't share anything confidential here.</p>
+          <p class="feedback-help"><a href="https://github.com/{{ discussion.repo | escape }}/discussions">Open GitHub Discussions</a> if the embed does not load.</p>
+          <p class="feedback-help feedback-discussion-status" role="status"></p>
+          <div class="giscus"></div>
+          <noscript><p class="feedback-help">JavaScript is off. Use the GitHub Discussions link above or send private feedback below.</p></noscript>
+          <button class="feedback-action feedback-retry" type="button" hidden>Try loading again</button>
+        </details>
+      {% elsif page.feedback_discussion != false %}
+        <p class="feedback-help">Public discussion isn't enabled yet. You can still send feedback privately.</p>
+      {% endif %}
+      <details class="feedback-channel feedback-private">
+        <summary class="feedback-action">Send me private feedback</summary>
+        {% if site.feedback.private_contact_url != blank %}
+          <p>Use the <a href="{{ site.feedback.private_contact_url | escape }}">Redoubt Labs contact form</a>: choose Researcher, then Open a collaboration. You don't need a GitHub account. Copy the article reference into your message so I know which piece you're responding to.</p>
+        {% else %}
+          <p>Send me a private message and include the article reference below.</p>
+        {% endif %}
+        <label class="feedback-help" for="feedback-reference">Article reference</label>
+        <textarea id="feedback-reference" rows="4" readonly>{{ page.title | escape }}
+{{ page.url | absolute_url | escape }}</textarea>
+        <button type="button" class="feedback-action feedback-copy" hidden>Copy article reference</button>
+        <p class="feedback-help feedback-copy-status" role="status"></p>
+        <p class="feedback-help">Alternatively, message me privately via <a href="{{ site.links.linkedin | escape }}">LinkedIn</a> or <a href="{{ site.links.x | escape }}">X</a> if your account can send me messages. Please don't post private feedback publicly.</p>
+      </details>
+    </div>
+  </section>
+  <script src="{{ '/assets/js/article-feedback.js' | relative_url }}" defer></script>
+{% endunless %}
